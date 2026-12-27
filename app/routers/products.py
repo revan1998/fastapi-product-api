@@ -1,10 +1,12 @@
-from fastapi import APIRouter
+from fastapi import APIRouter,Depends
+from app.dependencies import get_current_user
 router=APIRouter()
 
 @router.get("/products")
-def get_products():
+def get_products(user=Depends(get_current_user)):
     return {
-        "message": "All products"
+        "message": "All products",
+        "user":user
     }
 
 @router.get("/products/{product_id}")
